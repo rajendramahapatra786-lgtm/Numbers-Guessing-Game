@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Guessing Game</title>
+
+    <!-- IMPORTANT FOR MOBILE -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="box">
+        <h2>Guess the Number 🎯</h2>
+
+        <input type="number" id="guess" placeholder="Enter 1 to 10">
+
+        <button onclick="checkGuess()">Guess</button>
+        <button onclick="restartGame()">🔄 Restart</button>
+
+        <p id="message"></p>
+        <p id="attempts"></p>
+    </div>
+    <footer>
+        Developed by <span>Rajendra</span>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
