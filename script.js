@@ -75,6 +75,17 @@ function checkGuess() {
 }
 
 function restartGame() {
+
+    // Stop all sounds
+    highSound.pause();
+    lowSound.pause();
+    winSound.pause();
+
+    // Reset sound position
+    highSound.currentTime = 0;
+    lowSound.currentTime = 0;
+    winSound.currentTime = 0;
+
     number = Math.floor(Math.random() * 10) + 1;
     count = 0;
     gameOver = false;
