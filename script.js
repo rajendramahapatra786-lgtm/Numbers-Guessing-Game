@@ -4,8 +4,8 @@ let gameOver = false;
 
 // 🔊 Sounds (MP3)
 const highSound = new Audio("sounds/high.mp3");
-const lowSound  = new Audio("sounds/low.mp3");
-const winSound  = new Audio("sounds/win.mp3");
+const lowSound = new Audio("sounds/low.mp3");
+const winSound = new Audio("sounds/win.mp3");
 
 function playSound(sound) {
     sound.pause();
@@ -26,12 +26,41 @@ function checkGuess() {
 
     count++;
 
+    let difference = Math.abs(guess - number);
+
     if (guess > number) {
-        document.getElementById("message").innerText = "📈 Too High!";
+
+        if (difference >= 4) {
+            document.getElementById("message").innerText = "📈 Too High!";
+        }
+        else if (difference === 3) {
+            document.getElementById("message").innerText = "🙂 Getting Close!";
+        }
+        else if (difference === 2) {
+            document.getElementById("message").innerText = "😮 Very Close!";
+        }
+        else if (difference === 1) {
+            document.getElementById("message").innerText = "🔥 Extremely Close!";
+        }
+
         playSound(highSound);
     }
+
     else if (guess < number) {
-        document.getElementById("message").innerText = "📉 Too Low!";
+
+        if (difference >= 4) {
+            document.getElementById("message").innerText = "📉 Too Low!";
+        }
+        else if (difference === 3) {
+            document.getElementById("message").innerText = "🙂 Getting Close!";
+        }
+        else if (difference === 2) {
+            document.getElementById("message").innerText = "😮 Very Close!";
+        }
+        else if (difference === 1) {
+            document.getElementById("message").innerText = "🔥 Extremely Close!";
+        }
+
         playSound(lowSound);
     }
     else {
